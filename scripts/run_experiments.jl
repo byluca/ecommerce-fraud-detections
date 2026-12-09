@@ -1,28 +1,4 @@
 # ============================================================================
-#  DEPENDENCY INSTALLATION
-#  Run this block only once to install all necessary libraries
-# ============================================================================
-
-# import Pkg
-
-# Pkg.add([
-#       "CSV",                      
-#       "DataFrames",                 
-#       "StatsBase",                 
-#       "Plots",                      
-#       "StatsPlots",                 
-#       "HypothesisTests",            
-#       "Flux",                       
-#       "MLJ",                        
-#       "LIBSVM",                     
-#       "DecisionTree",                 
-#       "NearestNeighborModels",      
-#       "MLJLIBSVMInterface",         
-#       "MLJDecisionTreeInterface"    
-# ])
-
-
-# ============================================================================
 #                    SETUP & IMPORTS
 # ============================================================================
 
@@ -39,18 +15,18 @@ using StatsBase
 using Plots
 using StatsPlots      
 using HypothesisTests
-using Pkg
-
 println("✅ Packages loaded!")
 
+const REPO_ROOT = dirname(@__DIR__)
+
 # Load course utilities
-include("utils/utils.jl")
+include(joinpath(REPO_ROOT, "src", "model_utils.jl"))
 println("✅ Course utilities loaded (includes modelCrossValidation, confusionMatrix, etc.)")
 
-include("utils/visualization.jl")
+include(joinpath(REPO_ROOT, "src", "visualization.jl"))
 
 # Load custom preprocessing
-include("utils/preprocessing.jl")
+include(joinpath(REPO_ROOT, "src", "preprocessing.jl"))
 using .PreprocessingUtils
 println("✅ Custom preprocessing utilities loaded!")
 
@@ -379,7 +355,11 @@ end
 #              DATA LOADING & 3-CLASS TARGET CREATION
 # ============================================================================
 
-const DATA_PATH = "datasets/Fraudulent_E-Commerce_Transaction_Data_merge.csv"
+const DATA_PATH = let
+    path = joinpath(REPO_ROOT, "data", "transactions.csv")
+    legacy_path = joinpath(REPO_ROOT, "datasets", "Fraudulent_E-Commerce_Transaction_Data_merge.csv")
+    !isfile(path) && isfile(legacy_path) ? legacy_path : path
+end
 println("\n" * "="^70)
 println("📂 LOADING DATA")
 println("="^70)
