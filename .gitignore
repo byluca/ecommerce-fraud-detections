@@ -1,0 +1,6 @@
+/data/*.csv
+/datasets/*.csv
+.ipynb_checkpoints/
+ann_curves_*.png
+confusion_matrix_*.png
+cv_comparison_*.png
