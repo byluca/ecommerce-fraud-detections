@@ -1,6 +1,6 @@
 # E-commerce Fraud Detection
 
-This Julia project compares models for detecting fraud in e-commerce transactions. It tests neural networks, support vector machines, decision trees, k-nearest neighbors, and voting ensembles. The experiments compare undersampling, oversampling, PCA, and binary fraud classification. The first three experiments use three risk classes: legitimate, suspicious, and fraudulent.
+This Julia project compares models for detecting fraud in e-commerce transactions. It tests neural networks, support vector machines, decision trees, k-nearest neighbors, and voting ensembles. The experiments compare undersampling, oversampling, PCA, and binary fraud classification. The first three experiments classify transactions as legitimate, suspicious, or fraudulent.
 
 ## Setup
 
@@ -10,7 +10,7 @@ This Julia project compares models for detecting fraud in e-commerce transaction
    julia -e 'using Pkg; Pkg.add(["CSV", "DataFrames", "StatsBase", "Plots", "StatsPlots", "HypothesisTests", "Flux", "MLJ", "LIBSVM", "DecisionTree", "NearestNeighborModels", "MLJLIBSVMInterface", "MLJDecisionTreeInterface"])'
    ```
 
-2. Download and unzip both CSV files into `data/`, then combine them from the repository directory. [Fraudulent E-Commerce Transactions dataset](https://www.kaggle.com/datasets/shriyashjagtap/fraudulent-e-commerce-transactions)
+2. Create a `data/` directory and unzip both CSV files into it. From the repository directory, combine the files with the command below. [Fraudulent E-Commerce Transactions dataset](https://www.kaggle.com/datasets/shriyashjagtap/fraudulent-e-commerce-transactions)
 
    ```sh
    awk 'FNR > 1 || NR == 1' data/Fraudulent_E-Commerce_Transaction_Data.csv \
